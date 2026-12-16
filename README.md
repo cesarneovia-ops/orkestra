@@ -98,7 +98,7 @@ Firebase, de conta em serviço de notificação nem de WhatsApp.
 
 ```powershell
 # 1. Baixe o código
-git clone https://github.com/<seu-usuario>/orkestra.git
+git clone https://github.com/luis-c-mariano/orkestra.git
 cd orkestra
 
 # 2. Instale as dependências
