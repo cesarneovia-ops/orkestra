@@ -1,0 +1,6 @@
+# /etc/caddy/Caddyfile na VM — troque o domínio pelo seu (ou use <ip-da-vm>.sslip.io).
+# O Caddy pede e renova o certificado HTTPS sozinho (Let's Encrypt). Portas 80 e 443 abertas no firewall da VM.
+orkestra.seudominio.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:8767
+}

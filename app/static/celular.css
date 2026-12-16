@@ -1,0 +1,104 @@
+/* Orkestra — celular. Mesmas cores do painel: laranja Claude = interface; amarelo = aguardando você / destaque;
+   verde = trabalhando; fundo preto; Lucida Console. */
+:root{--fundo:#000;--ps:#0c0c0c;--ps2:#161616;--ps3:#222;--linha:#3a3a3a;--txt:#e6e6e6;--fraco:#9a9a9a;
+  --cla:#d77757;--lar:#f9f1a5;--ver:#6ccb8b;--verm:#ff5c5c}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;width:100%;overflow-x:hidden;background:var(--fundo);color:var(--txt)}
+body{font:14px/1.45 "Lucida Console",Consolas,monospace;display:flex;flex-direction:column}
+.fra{color:var(--fraco)} .verm{color:var(--verm)}
+#topo{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--linha);background:var(--ps);flex:none;
+  padding-top:max(10px,env(safe-area-inset-top))}
+.logo{color:var(--cla);font-weight:bold;white-space:nowrap} .logo span{color:var(--txt)}
+#titulo{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:bold}
+#topo button{background:none;border:1px solid var(--linha);color:var(--cla);border-radius:6px;padding:4px 10px;font:inherit}
+#voltar{font-size:20px;line-height:1;padding:2px 12px!important}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+section{flex:1;min-height:0;display:flex;flex-direction:column}
+.bt{background:var(--cla);color:#111;border:none;border-radius:8px;padding:10px 16px;font:inherit;font-weight:bold}
+.bt.grande{width:100%;padding:16px;font-size:16px;margin-top:14px}
+.bt:disabled{opacity:.5}
+
+#v-entrar{justify-content:center;align-items:center;padding:20px}
+.caixa{width:100%;max-width:420px;background:var(--ps);border:1px solid var(--linha);border-radius:10px;padding:22px;text-align:center}
+.caixa h1{color:var(--cla);font-size:20px;margin-bottom:10px}
+#entrar-erro{margin-top:12px}
+
+#v-lista{overflow:auto;padding:10px;gap:8px}
+.card{background:var(--ps);border:1px solid var(--linha);border-left:4px solid var(--linha);border-radius:8px;padding:10px 12px}
+.card.idle{border-left-color:var(--lar)} .card.busy{border-left-color:var(--ver)}
+.card .cab{display:flex;gap:8px;align-items:baseline}
+.card .n{font-weight:bold;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card.idle .n,.card.idle .e{color:var(--lar)} .card.busy .n,.card.busy .e{color:var(--ver)}
+.card .e{font-size:12px;white-space:nowrap}
+.card .p{font-size:12px;color:var(--fraco)}
+.card .f{font-size:12.5px;margin-top:6px;max-height:4.4em;overflow:hidden;color:#cfcfcf}
+
+#abas{display:flex;gap:16px;padding:8px 12px;border-bottom:1px solid var(--linha);flex:none}
+#abas a{color:var(--fraco)} #abas a.at{color:var(--txt);border-bottom:2px solid var(--cla);padding-bottom:2px}
+#fala{flex:1;overflow:auto;padding:12px;white-space:pre-wrap;font-size:14px}
+#fala b,#fala code,#fala .tt1{color:var(--lar);font-weight:normal}
+#fala .ped{color:var(--fraco);border-left:2px solid var(--linha);padding-left:8px;margin-bottom:10px}
+#tela{flex:1;overflow:auto;padding:8px;font:11px/1.25 "Lucida Console",Consolas,monospace;color:#cccccc;white-space:pre}
+#resp{flex:none;border-top:1px solid var(--linha);background:var(--ps);padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#teclas{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}
+#teclas button{background:var(--ps2);color:var(--cla);border:1px solid var(--linha);border-radius:6px;padding:6px 12px;font:inherit;flex:none}
+#linha{display:flex;gap:8px;align-items:flex-end}
+#texto{flex:1;background:var(--ps2);color:var(--txt);border:1px solid var(--linha);border-radius:8px;padding:8px;font:inherit;resize:none;max-height:40vh}
+#texto:focus{outline:1px solid var(--cla)}
+/* microfone (ditado do Chrome). Vermelho pulsando = ouvindo. */
+#bt-voz{background:var(--ps2);border:1px solid var(--cla);border-radius:8px;font-size:20px;line-height:1;padding:8px 10px;flex:none}
+#bt-voz.ouvindo{background:var(--verm);border-color:var(--verm);animation:pulsa 1s infinite}
+@keyframes pulsa{50%{opacity:.55}}
+#voz-msg{font-size:12px;margin-top:6px}
+/* sugestão do Claude (o texto cinza que o computador aceita com Tab) e botão de notificações */
+#sug{border:1px dashed var(--cla);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+#sug .st{font-size:11px;color:var(--cla);margin-bottom:4px} #sug-txt{color:#bdbdbd;font-size:13.5px}
+#sug .sb{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+#sug-usar{background:var(--ps2);color:var(--cla);border:1px solid var(--linha);border-radius:8px;padding:8px 14px;font:inherit}
+#bt-notif .on{color:var(--ver)} #bt-notif .off{color:var(--verm)}
+
+/* faixa "Ativar avisos neste celular" (push do app Orkestra) */
+#push-faixa{background:var(--ps);border:1px solid var(--cla);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+#push-faixa .bt{align-self:flex-start}
+
+/* menu das áreas, reunião pelo celular e resumo das tarefas */
+#menu{display:flex;border-bottom:1px solid var(--linha);background:var(--ps);flex:none}
+#menu a{flex:1;text-align:center;padding:9px 2px;color:var(--fraco);font-size:13px}
+#menu a.at{color:var(--txt);border-bottom:2px solid var(--cla)}
+#rec-faixa{background:#3a0d0d;color:#ffd6d6;padding:7px 12px;font-size:13px;border-bottom:1px solid var(--verm);flex:none}
+#rec-faixa #rec-proj{margin-left:8px}
+.rec{color:var(--verm);animation:pulsa 1s infinite}
+.bt.reu{background:var(--verm);color:#fff}
+.bt.parar{background:var(--ps3);color:var(--verm);border:1px solid var(--verm)}
+.bt.sec2{background:var(--ps2);color:var(--cla);border:1px solid var(--linha)}
+#bt-ir-reu{margin:0 0 4px}
+.mini{font-size:12px}
+.sec{font-size:11px;color:var(--cla);margin:14px 0 6px;letter-spacing:.5px}
+#v-reuniao,#v-resumo{overflow:auto;padding:12px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.rot{display:block;font-size:12px;color:var(--fraco);margin:10px 0 4px}
+#reu-proj,#reu-tit{width:100%;background:var(--ps2);color:var(--txt);border:1px solid var(--linha);border-radius:8px;padding:10px;font:inherit}
+#reu-novo .mini{margin-top:10px}
+.reu-cron{font-size:44px;text-align:center;margin:18px 0 6px;color:var(--txt)}
+#reu-qual{text-align:center}
+.reu-aviso{text-align:center;color:var(--lar);margin-top:10px}
+#reu-fila{margin-top:10px} #reu-fila.pend{color:var(--lar)}
+#reu-erro{margin-top:8px}
+.cx-aviso{border:1px solid var(--lar);border-radius:8px;padding:10px 12px;margin-bottom:10px;color:var(--lar)}
+.cx-aviso .sb{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ri{background:var(--ps);border:1px solid var(--linha);border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.ri .t{font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ri .d{font-size:12px;color:var(--fraco)}
+.ok{color:var(--ver)} .ama{color:var(--lar)} .ver{color:var(--ver)}
+/* Resumo */
+.dtopo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dtopo .fra{flex:1;font-size:12px}
+.rg{margin-bottom:6px}
+.rg summary{color:var(--cla);padding:6px 0;font-size:13px}
+.rp{font-size:12.5px;padding:4px 0 4px 10px;border-left:2px solid var(--ps3);margin-bottom:4px}
+.rp .d{color:var(--fraco);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rl{font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--ps3)}
+.rl b{color:var(--lar);font-weight:normal}
+.rt{display:flex;gap:8px;font-size:12px;padding:3px 0;border-bottom:1px solid var(--ps3)}
+.rt .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chk{font-size:12px;color:var(--fraco);display:flex;gap:6px;align-items:center;margin:4px 0}

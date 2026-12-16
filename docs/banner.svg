@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Orkestra — o maestro das suas sessões do Claude Code">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c0c0c"/>
+      <stop offset="1" stop-color="#1a1410"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="16" fill="url(#fundo)"/>
+  <!-- grade de terminais ao fundo -->
+  <g opacity="0.9" font-family="Consolas, 'Lucida Console', monospace" font-size="12">
+    <g transform="translate(700,40)">
+      <rect width="150" height="100" rx="6" fill="#111" stroke="#13a10e" stroke-width="2"/>
+      <circle cx="14" cy="14" r="4" fill="#13a10e"/><text x="24" y="18" fill="#cccccc">Site da loja</text>
+      <rect x="12" y="34" width="110" height="5" rx="2" fill="#333"/><rect x="12" y="48" width="80" height="5" rx="2" fill="#333"/>
+      <rect x="12" y="62" width="120" height="5" rx="2" fill="#f9f1a5" opacity=".7"/><rect x="12" y="76" width="60" height="5" rx="2" fill="#333"/>
+    </g>
+    <g transform="translate(862,40)">
+      <rect width="150" height="100" rx="6" fill="#111" stroke="#d97757" stroke-width="2"/>
+      <circle cx="14" cy="14" r="4" fill="#f9f1a5"/><text x="24" y="18" fill="#cccccc">Relatório</text>
+      <rect x="12" y="34" width="90" height="5" rx="2" fill="#333"/><rect x="12" y="48" width="120" height="5" rx="2" fill="#333"/>
+      <rect x="12" y="62" width="70" height="5" rx="2" fill="#333"/><text x="12" y="86" fill="#d97757">Espera você</text>
+    </g>
+    <g transform="translate(1024,40)">
+      <rect width="150" height="100" rx="6" fill="#111" stroke="#333" stroke-width="2"/>
+      <circle cx="14" cy="14" r="4" fill="#13a10e"/><text x="24" y="18" fill="#cccccc">API</text>
+      <rect x="12" y="34" width="120" height="5" rx="2" fill="#333"/><rect x="12" y="48" width="100" height="5" rx="2" fill="#3b78ff" opacity=".7"/>
+      <rect x="12" y="62" width="90" height="5" rx="2" fill="#333"/><rect x="12" y="76" width="110" height="5" rx="2" fill="#333"/>
+    </g>
+    <g transform="translate(700,152)">
+      <rect width="150" height="100" rx="6" fill="#111" stroke="#333" stroke-width="2"/>
+      <circle cx="14" cy="14" r="4" fill="#767676"/><text x="24" y="18" fill="#767676">Hibernada</text>
+      <rect x="12" y="34" width="100" height="5" rx="2" fill="#222"/><rect x="12" y="48" width="70" height="5" rx="2" fill="#222"/>
+    </g>
+    <g transform="translate(862,152)">
+      <rect width="150" height="100" rx="6" fill="#111" stroke="#13a10e" stroke-width="2"/>
+      <circle cx="14" cy="14" r="4" fill="#13a10e"/><text x="24" y="18" fill="#cccccc">Planilhas</text>
+      <rect x="12" y="34" width="120" height="5" rx="2" fill="#333"/><rect x="12" y="48" width="90" height="5" rx="2" fill="#333"/>
+      <rect x="12" y="62" width="110" height="5" rx="2" fill="#f9f1a5" opacity=".7"/>
+    </g>
+    <g transform="translate(1024,152)">
+      <rect width="150" height="100" rx="6" fill="#111" stroke="#333" stroke-width="2"/>
+      <circle cx="14" cy="14" r="4" fill="#13a10e"/><text x="24" y="18" fill="#cccccc">Testes</text>
+      <rect x="12" y="34" width="80" height="5" rx="2" fill="#333"/><rect x="12" y="48" width="120" height="5" rx="2" fill="#333"/>
+      <text x="12" y="80" fill="#16c60c">✓ 42 passaram</text>
+    </g>
+  </g>
+  <!-- marca -->
+  <g font-family="'Segoe UI', Inter, Arial, sans-serif">
+    <text x="60" y="140" font-size="72" font-weight="700" fill="#d97757">✻ Orkestra</text>
+    <text x="64" y="186" font-size="24" fill="#f2f2f2">O maestro das suas sessões do Claude Code</text>
+    <text x="64" y="222" font-size="17" fill="#9a9a9a">Várias sessões numa tela · quem espera você · retomada · celular</text>
+  </g>
+</svg>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Orkestra</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/static/icone-192.png">
+<link rel="apple-touch-icon" href="/static/icone-192.png">
+<link rel="stylesheet" href="/static/celular.css">
+</head>
+<body>
+<header id="topo">
+  <button id="voltar" hidden>‹</button>
+  <div class="logo">✻ Orkestra</div>
+  <div id="titulo"></div>
+  <button id="bt-notif" hidden title="Avisos no celular quando uma sessão espera você"></button>
+  <button id="bt-sair" hidden>Sair</button>
+</header>
+<!-- faixa vermelha enquanto grava a reunião (aparece em qualquer área) e menu das áreas -->
+<div id="rec-faixa" hidden><span class="rec">●</span> Gravando reunião · <b id="rec-cron">00:00</b><span id="rec-proj" class="fra"></span></div>
+<nav id="menu" hidden><a data-v="v-lista" class="at">Sessões</a><a data-v="v-reuniao">Reunião</a><a data-v="v-resumo">Resumo</a></nav>
+
+<main>
+  <section id="v-entrar" hidden>
+    <div class="caixa">
+      <h1>✻ Orkestra</h1>
+      <p id="entrar-msg" class="fra">Entre com a digital do seu celular.</p>
+      <button id="bt-entrar" class="bt grande">Entrar com a digital</button>
+      <button id="bt-cadastrar" class="bt grande" hidden>Cadastrar este celular</button>
+      <p id="entrar-erro" class="verm"></p>
+    </div>
+  </section>
+
+  <section id="v-lista" hidden>
+    <div id="push-faixa" hidden>
+      <div id="push-msg">Receba os avisos pelo app Orkestra (nome e ícone do Orkestra, em vez do ntfy).</div>
+      <button id="bt-push" class="bt">Ativar avisos neste celular</button>
+    </div>
+    <button id="bt-ir-reu" class="bt grande reu">● Iniciar reunião</button>
+    <div id="lista"></div>
+    <p id="lista-vazia" class="fra" hidden>Nenhuma sessão aberta no computador.</p>
+  </section>
+
+  <section id="v-sessao" hidden>
+    <div id="abas"><a data-aba="fala" class="at">Última fala</a><a data-aba="tela">Tela</a></div>
+    <div id="fala"></div>
+    <pre id="tela" hidden></pre>
+    <div id="resp">
+      <div id="sug" hidden><div class="st">SUGESTÃO DO CLAUDE</div><div id="sug-txt"></div>
+        <div class="sb"><button id="sug-usar">Editar</button><button id="sug-enviar" class="bt">Enviar sugestão</button></div></div>
+      <div id="teclas">
+        <button data-t="enter">Enter</button><button data-t="esc">Esc</button><button data-t="1">1</button>
+        <button data-t="2">2</button><button data-t="3">3</button><button data-t="cima">↑</button><button data-t="baixo">↓</button>
+      </div>
+      <div id="linha"><textarea id="texto" rows="2" placeholder="Responder ao Claude…"></textarea><button id="bt-voz" title="Falar" hidden>🎤</button><button id="bt-enviar" class="bt">Enviar</button></div>
+      <p id="voz-msg" class="fra" hidden></p>
+      <p id="so-ver" class="fra" hidden>Sessão aberta no PowerShell: só leitura. Para responder pelo celular, abra pelo painel.</p>
+    </div>
+  </section>
+
+  <!-- gravar reunião pelo celular -->
+  <section id="v-reuniao" hidden>
+    <div id="reu-pendente" class="cx-aviso" hidden>
+      <div>Uma gravação foi interrompida (o app fechou ou o celular bloqueou). O que já foi gravado está guardado.</div>
+      <div class="sb"><button id="bt-reu-continuar" class="bt">Continuar gravando</button><button id="bt-reu-encerrar" class="bt sec2">Parar e enviar</button></div>
+    </div>
+    <div id="reu-novo">
+      <label class="rot">Projeto</label>
+      <select id="reu-proj"></select>
+      <label class="rot">Título (opcional)</label>
+      <input id="reu-tit" maxlength="80" placeholder="Ex.: Alinhamento da semana">
+      <button id="bt-reu-iniciar" class="bt grande reu">● Iniciar reunião</button>
+      <p class="fra mini">Grava só o microfone do celular. Mantenha a tela ligada: bloquear o celular pode interromper a gravação.
+        O áudio vai para o computador em pedaços de 10 s; sem internet, fica guardado aqui e é enviado depois.</p>
+    </div>
+    <div id="reu-gravando" hidden>
+      <div class="reu-cron"><span class="rec">●</span> <span id="reu-cron">00:00</span></div>
+      <div id="reu-qual" class="fra"></div>
+      <div class="reu-aviso">Não bloqueie a tela até terminar.</div>
+      <button id="bt-reu-parar" class="bt grande parar">■ Parar e enviar</button>
+    </div>
+    <div id="reu-fila" class="fra mini"></div>
+    <p id="reu-erro" class="verm"></p>
+    <div class="sec">ÚLTIMAS REUNIÕES</div>
+    <div id="reu-lista"></div>
+  </section>
+
+  <!-- resumo das tarefas (projetos por grupo, lembretes, tarefas agendadas), só leitura -->
+  <section id="v-resumo" hidden></section>
+</main>
+<script src="/static/celular.js"></script>
+</body>
+</html>

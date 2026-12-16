@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Orkestra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/vendor/xterm.css">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="/static/orkestra.png">
+<script>window.CHAVE = "__CHAVE__";</script>
+</head><body>
+<header id="topo">
+  <div class="logo" title="Orkestra — sessões do Claude">✻ Orkestra</div>
+  <nav id="abas"><a data-aba="painel" class="at">Painel</a><a data-aba="tarefas">Tarefas</a></nav>
+  <div id="limites"></div>
+  <span id="reu-topo" hidden title="Gravando reunião (o botão Parar fica no quadro Reunião, à direita)"></span>
+  <div id="resumo-topo" class="fra"></div>
+  <span class="som" title="Tamanho da letra dos terminais"><button id="fonte-menos" class="fbt">A−</button><button id="fonte-mais" class="fbt">A+</button></span>
+  <button id="bt-con" class="bt" hidden title="Liga/desliga os conectores do Claude para as sessões novas">Conectores ▾</button>
+  <button id="bt-notif" class="bt" title="Ligado: avisa no celular quando uma sessão espera você">Notificações</button>
+  <label class="som"><input type="checkbox" id="pessoais"> Pessoais</label>
+  <label class="som"><input type="checkbox" id="som" checked> Som</label>
+  <button id="bt-nova" class="bt ch">+ Nova sessão</button>
+</header>
+
+<main id="corpo">
+  <aside id="esq" class="painel"><div class="sec">PROJETOS <span id="n-proj" class="fra"></span></div><div id="lista-proj"></div></aside>
+
+  <section id="centro">
+    <div id="v-painel">
+      <div id="grade"></div>
+      <div id="vazio" class="fra" hidden>Nenhuma sessão aberta. Use <b>+ Nova sessão</b> ou escolha um projeto à esquerda.</div>
+    </div>
+    <div id="v-projeto" hidden></div>
+    <div id="v-tarefas" hidden></div>
+  </section>
+
+  <aside id="dir">
+    <div class="painel" id="reu-box" hidden><div class="sec">REUNIÃO</div>
+      <div id="reu-agora"></div><button id="bt-reu" class="bt">● Iniciar gravação da reunião</button>
+      <div id="reu-req" class="mini fra"></div>
+      <div id="reu-lista"></div></div>
+    <div class="painel"><div class="sec">SEU ÚLTIMO PRINT <span id="print-hora" class="fra"></span></div>
+      <div id="print-vazio" class="fra">Tire um print (Win+Shift+S ou PrtSc) e ele aparece aqui.</div>
+      <img id="print-img" hidden>
+      <div id="print-acao" hidden><select id="print-dest"></select><button id="bt-print" class="bt">Enviar ▸</button></div>
+      <div id="print-dica" class="fra mini" hidden>Sessões do PowerShell: clique na imagem para copiar o caminho.</div></div>
+    <div class="painel" id="cel-box" hidden><div class="sec">CELULAR <span id="cel-tunel" class="mini"></span></div>
+      <div id="cel-lista"></div><button id="bt-cel" class="bt" style="margin-top:6px">Cadastrar celular</button></div>
+    <div class="painel"><div class="sec">LEMBRETES</div><div id="lembretes"></div></div>
+    <div class="painel"><div class="sec">TAREFAS AGENDADAS</div><div id="tarefas-res"></div></div>
+  </aside>
+</main>
+
+<div id="menu-con" class="painel" hidden></div>
+<div id="modal-qr" hidden><div class="caixa painel" style="text-align:center">
+  <div class="sec">CADASTRAR CELULAR</div>
+  <div id="qr"></div>
+  <div class="fra mini" id="qr-txt">Leia com a câmera do celular, toque em "Cadastrar este celular" e confirme com a digital. Vale 5 minutos e uma vez só.</div>
+  <div class="bts"><button id="qr-fechar" class="bt">Fechar</button></div>
+</div></div>
+<div id="modal-reu" hidden><div class="caixa painel">
+  <div class="sec">GRAVAR REUNIÃO</div>
+  <label>Projeto<select id="r-proj"></select></label>
+  <label>Título (opcional)<input id="r-tit" maxlength="80" placeholder="ex.: Alinhamento da semana"></label>
+  <div class="fra mini">Só áudio, gravado pelo computador: microfone (sala) + som do computador (quem fala pela chamada).
+    Ao parar, a transcrição (Groq) vai para a pasta Reuniões do projeto ("Geral" → Reuniões na pasta de trabalho). O áudio fica guardado 15 dias.</div>
+  <div id="r-erro" class="mini" style="color:#f14c4c"></div>
+  <div class="bts"><button id="r-ok" class="bt ch">● Iniciar gravação</button><button id="r-cancela" class="bt">Cancelar</button></div>
+</div></div>
+<div id="modal" hidden><div class="caixa painel">
+  <div class="sec">NOVA SESSÃO DO CLAUDE</div>
+  <label>Projeto<select id="m-proj"></select></label>
+  <label>Nome da sessão<input id="m-nome" placeholder="ex.: Site da loja"></label>
+  <label>Modelo<select id="m-modelo">
+    <option value="opus">Opus — difícil: arquitetura, erro, análise nova</option>
+    <option value="sonnet">Sonnet — rotina: post, planilha, conferência (gasta menos)</option></select></label>
+  <div class="fra mini">Com skill, a sessão já começa carregando o contexto do projeto.</div>
+  <div id="m-erro" class="mini" style="color:#f14c4c"></div>
+  <div class="bts"><button id="m-ok" class="bt ch">Abrir</button><button id="m-cancela" class="bt">Cancelar</button></div>
+</div></div>
+
+<script src="/static/vendor/xterm.js"></script>
+<script src="/static/vendor/addon-fit.js"></script>
+<script src="/static/vendor/addon-unicode11.js"></script>
+<script src="/static/app.js"></script>
+</body></html>

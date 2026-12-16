@@ -1,0 +1,18 @@
+# configuração e dados locais: nunca publicar
+orkestra.env
+*.env
+!orkestra.env.example
+app/_dados/
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# sistema
+Thumbs.db
+desktop.ini
+.DS_Store

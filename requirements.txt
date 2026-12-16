@@ -1,0 +1,16 @@
+# Painel (obrigatório)
+aiohttp>=3.9
+pywinpty>=2.0
+pillow>=10.0
+pyte>=0.8
+
+# Celular (opcional: só se for usar o app no celular)
+webauthn>=2.0
+pywebpush>=2.0
+qrcode>=7.4
+
+# Gravar reunião (opcional: só se for usar a gravação no computador ou no celular)
+numpy>=1.24
+av>=12.0
+requests>=2.31
+soundcard>=0.4      # só para gravar pelo computador (microfone + som do computador)

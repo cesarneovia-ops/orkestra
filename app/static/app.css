@@ -1,0 +1,134 @@
+/* Orkestra — fundo preto; LARANJA CLAUDE #d77757 = interface, botões, limites e "Espera você";
+   AMARELO #f9f1a5 = destaque do texto (negrito, `código`); Lucida Console fina */
+:root{--fundo:#000;--ps:#0c0c0c;--ps2:#161616;--ps3:#222;--linha:#3a3a3a;--txt:#e6e6e6;--fraco:#9a9a9a;
+  --lar:#f9f1a5;--azul:#d77757;--cla:#d77757;--ver:#6ccb8b;--ama:#f2c14e;--verm:#ff5c5c}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+.jan .txt b,.jan .txt .tt1{color:var(--lar);font-weight:normal} .jan .txt code{color:var(--lar)}
+html,body{height:100%}
+body{background:var(--fundo);color:var(--txt);font:12px/1.45 "Lucida Console",Consolas,monospace;display:flex;flex-direction:column;padding:8px;gap:8px;overflow:hidden}
+.lar{color:var(--lar)} .azul{color:var(--azul)} .ver{color:var(--ver)} .ama{color:var(--ama)} .verm{color:var(--verm)} .fra{color:var(--fraco)} .mini{font-size:11px}
+.painel{background:var(--ps);border:1px solid var(--linha);border-radius:6px}
+.sec{font-size:11px;letter-spacing:1px;color:var(--azul);font-weight:bold;margin-bottom:6px}
+.bt{background:var(--ps2);color:var(--txt);border:1px solid var(--linha);border-radius:5px;padding:4px 10px;font:inherit;cursor:pointer}
+.bt:hover{border-color:var(--azul)} .bt.ch{background:var(--azul);color:#111;border-color:var(--azul);font-weight:bold}
+.bt.perigo:hover{border-color:var(--verm);color:var(--verm)}
+.ponto{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle;background:var(--fraco)}
+.ponto.idle{background:var(--lar)} .ponto.busy{background:var(--ver)} .ponto.shell{background:var(--ama)}
+
+#topo{display:flex;align-items:center;gap:18px;background:var(--ps);border:1px solid var(--linha);border-radius:6px;padding:6px 14px;flex:none}
+.logo{font-size:16px;font-weight:bold;color:var(--azul)} .logo span{color:var(--txt)}
+#abas a{margin-right:14px;color:var(--fraco);cursor:pointer} #abas a.at{color:var(--txt);border-bottom:2px solid var(--azul);padding-bottom:2px}
+#resumo-topo{margin-left:auto}
+.som{color:var(--cla);font-size:12px;cursor:pointer} .som input{accent-color:var(--cla)}
+
+#corpo{flex:1;display:grid;grid-template-columns:250px 1fr 310px;gap:8px;min-height:0}
+#esq{padding:10px;overflow:auto}
+/* projetos em CARDS arrastáveis (borda esquerda = estado: verde trabalhando, amarelo espera você) */
+.proj{padding:5px 7px;border:1px solid var(--linha);border-left:3px solid #2a2a2a;border-radius:5px;background:var(--ps2);cursor:grab;margin-bottom:4px;user-select:none}
+.proj:hover{border-color:var(--azul);border-left-color:var(--azul)} .proj.sel{background:var(--ps3);border-color:var(--azul)}
+.proj.busy{border-left-color:var(--ver)} .proj.idle{border-left-color:var(--lar)}
+.proj.arr{opacity:.35} .proj.antes{box-shadow:0 -2px 0 var(--lar)} .proj.depois{box-shadow:0 2px 0 var(--lar)}
+.gz{border-radius:5px;padding:0 2px 2px;margin:0 -2px} .gz.alvo{background:#1c1c1c;outline:1px dashed var(--lar)}
+.gsolte{font-size:11px;color:#555;border:1px dashed #333;border-radius:5px;padding:5px 7px;margin-bottom:4px}
+#lista-proj:not(.arrastando) .gz.vazio .gsolte{display:none}
+#lista-proj:not(.arrastando) .gz.vazio .grp{color:#555}
+.proj .d{font-size:11px;color:var(--fraco);margin-left:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leg{font-size:11px;margin-top:8px}
+
+#centro{min-height:0;overflow:hidden;display:flex;flex-direction:column}
+#v-painel{flex:1;min-height:0;display:flex;flex-direction:column}
+#grade{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));grid-auto-rows:minmax(260px,1fr);gap:8px;overflow:auto}
+#grade.um{grid-template-columns:1fr;grid-auto-rows:1fr}
+/* borda de 3 px sempre (cinza discreto): ao "Espera você" só troca a cor, sem mudar o tamanho nem ser cortada em cima/embaixo */
+.jan{display:flex;flex-direction:column;min-height:0;background:var(--ps);border:3px solid #1c1c1c;border-radius:6px;overflow:hidden}
+.jan.espera{border-color:var(--cla)}
+/* cabeçalho no fundo normal; o NOME e o estado mudam de cor como na lista de projetos: amarelo = aguardando você, verde = trabalhando */
+.jan.espera .tit .n,.jan.espera .tit .e{color:var(--lar)}
+.jan.trab .tit .n,.jan.trab .tit .e{color:var(--ver)}
+.jan .tit{background:var(--ps3);padding:4px 8px;font-size:12px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--linha);flex:none}
+.jan .tit .n{font-weight:bold} .jan .tit .e{margin-left:auto}
+.jan .tit button{background:none;border:none;color:var(--fraco);cursor:pointer;font:inherit;padding:0 3px} .jan .tit button:hover{color:var(--azul)}
+.jan .term{flex:1;min-height:0;padding:4px 0 0 6px;background:#0c0c0c}
+.jan .txt{flex:1;overflow:auto;padding:8px 10px;white-space:pre-wrap;font-size:12px}
+.jan .txt .ped{color:var(--fraco);border-left:2px solid var(--linha);padding-left:8px;margin-bottom:8px}
+.jan .rod{font-size:11px;color:var(--fraco);padding:4px 10px;border-top:1px solid var(--linha);flex:none}
+#vazio{margin:30px;text-align:center}
+
+#dir{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+#dir .painel{padding:9px 11px}
+#print-img{width:100%;border:1px solid var(--linha);border-radius:3px;margin-top:4px;cursor:pointer}
+#print-acao{display:flex;gap:6px;margin-top:6px} #print-acao select{flex:1}
+select,input{background:var(--ps2);color:var(--txt);border:1px solid var(--linha);border-radius:4px;padding:4px 6px;font:inherit}
+.tar{display:flex;justify-content:space-between;gap:6px;font-size:12px;margin:2px 0}
+.lem{font-size:12px;margin:3px 0} .lem.acao{cursor:pointer} .lem.acao:hover b{text-decoration:underline}
+
+#v-projeto,#v-tarefas,#v-dash{flex:1;overflow:auto;padding:2px}
+.pcab{display:flex;align-items:center;gap:14px;padding:12px 14px;margin-bottom:8px}
+.pcab h1{font-size:22px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}
+.pgrid .painel,.pret{padding:10px 12px}
+.pgrid li{margin:0 0 6px 16px}
+.arq span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcab h1{white-space:nowrap}
+.arq{display:flex;justify-content:space-between;gap:8px;cursor:pointer;font-size:12px;padding:1px 0}
+.arq:hover{color:var(--azul)}
+.pret{margin-top:8px;white-space:pre-wrap;font-size:12.5px}
+table.tt{width:100%;border-collapse:collapse;font-size:12.5px} .tt td,.tt th{padding:4px 8px;border-bottom:1px solid var(--linha);text-align:left}
+
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
+#modal[hidden]{display:none}
+#modal .caixa{padding:16px;width:420px;display:flex;flex-direction:column;gap:10px}
+#modal label{display:flex;flex-direction:column;gap:4px;color:var(--fraco)}
+#modal .bts{display:flex;gap:8px;justify-content:flex-end}
+::-webkit-scrollbar{width:9px;height:9px} ::-webkit-scrollbar-thumb{background:#333;border-radius:5px}
+
+.jan .tit input{background:var(--ps);border:1px solid var(--azul);color:var(--txt);font:inherit;font-weight:bold;padding:0 4px;width:220px}
+#limites{display:flex;gap:14px;font-size:12px}
+.lim{display:flex;align-items:center;gap:6px}
+.lim .barra{width:70px;height:7px;background:var(--ps3);border-radius:4px;overflow:hidden}
+.lim .barra i{display:block;height:100%}
+#topo>*{white-space:nowrap;flex:none} #topo{overflow:hidden}
+@media (max-width:1700px){ .lim .fra{display:none} #resumo-topo{font-size:12px} }
+.fbt{background:none;border:1px solid var(--linha);color:var(--fraco);font:inherit;padding:0 5px;cursor:pointer;border-radius:3px;margin-left:2px} .fbt:hover{color:var(--azul);border-color:var(--azul)}
+.grp{margin:10px 0 3px;font-size:11px;letter-spacing:1px;color:var(--azul);cursor:pointer;text-transform:uppercase;user-select:none}
+.gz:first-child .grp{margin-top:0} .grp:hover{color:var(--txt)}
+.pcab select{margin-left:10px}
+.pconv{margin-top:8px;padding:10px}
+.conv{display:grid;grid-template-columns:110px 200px 1fr auto;gap:10px;align-items:center;padding:3px 0;border-bottom:1px solid var(--ps3);font-size:12px}
+.conv .cp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .conv .cq{color:var(--fraco)} .conv .bt{padding:2px 10px}
+#tarefas-res{cursor:pointer} #tarefas-res:hover .tar span:first-child{text-decoration:underline}
+#v-tarefas{overflow:auto}
+#bt-notif{border-color:var(--cla);color:var(--cla);background:var(--ps2);font-weight:normal}
+#bt-notif .st-on{color:var(--ver)} #bt-notif .st-off{color:var(--verm)}
+.proj .pn{color:#fff} .proj.busy .pn{color:var(--ver)} .proj.idle .pn{color:var(--lar)}
+#modal-qr{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:20}
+#modal-qr .caixa{width:360px;padding:16px} #qr{background:#fff;border-radius:6px;padding:8px;margin:8px auto;width:280px}
+#qr svg{width:100%;height:auto;display:block} #modal-qr .bts{margin-top:10px}
+
+#esq{display:flex;flex-direction:column} #lista-proj{flex:1;min-height:0;overflow:auto}
+/* Menu flutuante Conectores (fixo no corpo da página: o #topo corta o que passa dele) */
+#bt-con{border-color:var(--cla);color:var(--cla)} #bt-con .fra{color:var(--fraco)}
+#menu-con{position:fixed;z-index:30;width:300px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.7)}
+.con{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:4px;cursor:pointer;user-select:none}
+.con:hover{background:var(--ps2)} .con .cn{flex:1} .con.off .cn{color:var(--fraco)} .con.esp{opacity:.5;pointer-events:none}
+.con .st-on{color:var(--ver)} .con .st-off{color:var(--verm)}
+.con-rod{margin-top:8px;padding-top:6px;border-top:1px solid var(--linha)}
+#con-atu{cursor:pointer;display:inline-block;margin-top:4px} #con-atu:hover{color:var(--azul)}
+
+/* Gravação de reunião: indicador vermelho piscando + cronômetro */
+#reu-topo{color:var(--verm);font-weight:bold;cursor:pointer}
+.rec{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--verm);animation:pisca 1s infinite;vertical-align:middle}
+@keyframes pisca{50%{opacity:.2}}
+#bt-reu{width:100%;margin-top:2px} #bt-reu.gravando{background:var(--verm);border-color:var(--verm);color:#111;font-weight:bold}
+.reu-g{font-size:13px;margin:0 0 3px} .reu-g b{color:var(--verm)} .reu-niv{margin-bottom:6px}
+.niv{display:inline-block;width:46px;height:6px;background:var(--ps3);border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:8px}
+.niv i{display:block;height:100%;background:var(--ver)}
+#reu-lista{margin-top:6px;max-height:210px;overflow:auto}
+.reu-i{font-size:12px;padding:3px 0;border-bottom:1px solid var(--ps3)} .reu-i:last-child{border-bottom:0}
+.reu-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reu-a{color:var(--azul);cursor:pointer;margin-left:8px} .reu-a:hover{text-decoration:underline}
+#modal-reu{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:20}
+#modal-reu .caixa{padding:16px;width:440px;display:flex;flex-direction:column;gap:10px}
+#modal-reu label{display:flex;flex-direction:column;gap:4px;color:var(--fraco)}
+#modal-reu .bts{display:flex;gap:8px;justify-content:flex-end}
