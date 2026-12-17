@@ -514,6 +514,32 @@ def mmss(x):
     return f'{x // 3600}:{x % 3600 // 60:02d}:{x % 60:02d}' if x >= 3600 else f'{x // 60:02d}:{x % 60:02d}'
 
 
+def _ata(falas):
+    """Resumo, decisões e ações pelo Groq (mesma chave e mesma nuvem da transcrição). Falha só vai para o log."""
+    texto = '\n'.join(f'[{mmss(f["ini"])}] {f["texto"].strip()}' for f in falas)
+    chave = _chave_groq()
+    if not chave or len(texto) < 150:      # reunião curta demais: ata seria só repetição
+        return None
+    try:
+        import requests
+        prompt = ('Você recebe a transcrição automática (pode ter erros de palavra, sem identificação de quem falou) de uma reunião '
+                  'de fábrica, em português do Brasil. Escreva a ata em Markdown, direta, sem inventar nada que não esteja no texto, '
+                  'com exatamente estas seções: "### Resumo" (até 5 linhas), "### Decisões" (lista; "nenhuma identificada" se não houver), '
+                  '"### Ações" (lista: o que, responsável e prazo; escreva "responsável não citado" ou "prazo não citado" quando faltar). '
+                  'Se um termo parecer erro de transcrição, mantenha como está e marque com (?).')
+        r = requests.post('https://api.groq.com/openai/v1/chat/completions',
+                          headers={'Authorization': f'Bearer {chave}'}, timeout=120,
+                          json={'model': 'openai/gpt-oss-120b', 'temperature': 0.1,
+                                'messages': [{'role': 'system', 'content': prompt}, {'role': 'user', 'content': texto[:60000]}]})
+        if r.status_code != 200:
+            log(f'ata não feita: HTTP {r.status_code}')
+            return None
+        return (r.json()['choices'][0]['message']['content'] or '').strip() or None
+    except Exception as e:
+        log(f'ata não feita: {type(e).__name__}: {e}')
+        return None
+
+
 def _escrever_md(info, res, dur, motivo=''):
     ini = dt.datetime.fromisoformat(info['inicio'])
     titulo = info.get('titulo') or 'Reunião'
@@ -542,6 +568,9 @@ def _escrever_md(info, res, dur, motivo=''):
         linhas += ['', '> Transcrição automática: pode haver erros de palavra. Conferir antes de usar.',
                    '', '## Transcrição', '']
         falas = res['falas']
+        ata = _ata(falas) if falas else None
+        if ata:
+            linhas = linhas[:-3] + ['', '## Ata (gerada por IA, conferir)', '', ata, '', '## Transcrição', '']
         if not falas:
             linhas.append('_Nenhuma fala reconhecida._')
         for f in falas:
