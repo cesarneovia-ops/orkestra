@@ -548,7 +548,30 @@ def _escrever_md(info, res, dur, motivo=''):
             quem = f.get('quem') or ''
             linhas += [f'**[{mmss(f["ini"])}]** ' + (f'**{quem}:** ' if quem else '') + f['texto'].strip(), '']
     dest.write_text('\n'.join(linhas).rstrip() + '\n', encoding='utf-8')
+    _copiar_nuvem(info, dest)
     return dest
+
+
+def _copiar_nuvem(info, dest):
+    """Cópia opcional do .md para uma pasta sincronizada (REUNIOES_COPIA no orkestra.env). Falha aqui só vai para o log."""
+    raiz = (dados.cfg('REUNIOES_COPIA') or '').strip()
+    if not raiz:
+        return
+    try:
+        import shutil
+        raiz = Path(raiz)
+        if not raiz.is_dir():   # Drive fechado ou pasta renomeada: não cria pasta solta que não sincroniza
+            log(f'cópia na nuvem não feita: pasta não encontrada ({raiz})')
+            return
+        pasta = raiz / (info.get('projeto') or GERAL)
+        pasta.mkdir(exist_ok=True)
+        alvo, n = pasta / dest.name, 2
+        while alvo.exists():
+            alvo, n = pasta / f'{dest.stem} ({n}){dest.suffix}', n + 1
+        shutil.copy2(dest, alvo)
+        log(f'cópia na nuvem: {alvo}')
+    except OSError as e:
+        log(f'cópia na nuvem falhou: {type(e).__name__}: {e}')
 
 
 def _avisar(info, texto, titulo='Reunião pronta'):

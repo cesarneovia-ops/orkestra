@@ -197,6 +197,9 @@ async function desenharCelular() {
       <a class="fra mini cel-rem" data-id="${esc(k.id)}" style="cursor:pointer">Remover</a></div>`).join('')
     : '<div class="fra mini">Nenhum celular cadastrado.</div>';
   $('#bt-cel').textContent = c.chaves.length ? 'Cadastrar outro celular' : 'Cadastrar celular';
+  // sem PAINEL_URL o QR sairia como "None/?cadastro=...": esconde o botão e diz o que falta
+  $('#bt-cel').hidden = !c.endereco;
+  if (!c.endereco) $('#cel-lista').insertAdjacentHTML('beforeend', '<div class="verm mini">Falta configurar PAINEL_URL no orkestra.env antes de cadastrar (veja docs/celular.md).</div>');
 }
 $('#cel-lista').onclick = async e => {
   const a = e.target.closest('.cel-rem'); if (!a) return;
